@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\MenuItem;
+use App\Rules\SafeLink;
 use Illuminate\Http\Request;
 
 class MenuController extends Controller
@@ -21,7 +22,7 @@ class MenuController extends Controller
         $request->validate([
             'items' => 'array',
             'items.*.label' => 'nullable|string|max:120',
-            'items.*.url' => 'nullable|string|max:500',
+            'items.*.url' => ['nullable', 'string', 'max:500', new SafeLink],
             'items.*.location' => 'required|in:header,footer',
         ]);
 

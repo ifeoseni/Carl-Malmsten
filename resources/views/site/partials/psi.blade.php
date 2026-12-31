@@ -1,0 +1,1 @@
+<svg class="psi" viewBox="0 0 48 56" aria-hidden="true" focusable="false"><path d="M3 9h13v2c-3 .5-4 2-4 5v9c0 9 4 14 9 15V7c0-2-2-3-5-3V2h16v2c-3 0-5 1-5 3v33c5-1 9-6 9-15v-9c0-3-1-4.500-4-5V9h13v2c-3 .5-4 2-4 5v10c0 11-6 17-14 18v6c0 2 2 3 5 3v2H16v-2c3 0 5-1 5-3v-6C13 43 7 37 7 26V16c0-3-1-4.500-4-5Z"/></svg>

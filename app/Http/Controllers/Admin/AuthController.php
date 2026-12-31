@@ -20,8 +20,18 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        if (Auth::validate($credentials)) {
+            $user = Auth::getProvider()->retrieveByCredentials($credentials);
             $request->session()->regenerate();
+
+            // With two-step sign-in on, the password alone does not log anyone in.
+            if ($user->two_factor_confirmed_at) {
+                $request->session()->put('mfa', ['user' => $user->getKey(), 'remember' => $request->boolean('remember'), 'at' => now()->timestamp]);
+
+                return redirect()->route('admin.two-factor');
+            }
+
+            Auth::login($user, $request->boolean('remember'));
 
             return redirect()->intended(route('admin.dashboard'));
         }

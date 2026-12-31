@@ -11,6 +11,9 @@
             @foreach($cards as $card)
                 @include('admin.partials.service-card', ['key' => $card->id, 'card' => $card])
             @endforeach
+            @foreach(array_filter(array_keys(old('items', [])), fn ($k) => str_starts_with((string) $k, 'new_')) as $k)
+                @include('admin.partials.service-card', ['key' => $k, 'card' => null])
+            @endforeach
         </div>
         <p style="margin-bottom:16px"><button type="button" class="button" id="addCard">+ Add card</button></p>
         <p><button class="button button-primary" type="submit">Save service cards</button></p>
@@ -25,7 +28,7 @@
 <script>
     var n = 0, box = document.getElementById('cards');
     document.getElementById('addCard').addEventListener('click', function () {
-        var html = document.getElementById('tpl').innerHTML.replace(/__KEY__/g, 'new_' + (++n));
+        var html = document.getElementById('tpl').innerHTML.replace(/__KEY__/g, 'new_' + Date.now() + (++n));
         box.insertAdjacentHTML('beforeend', html);
         box.lastElementChild.querySelector('input[type=text]').focus();
     });
